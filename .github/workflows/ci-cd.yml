@@ -15,27 +15,38 @@ jobs:
       - name: 📥 Checkout Repository Code
         uses: actions/checkout@v4
 
-      - name: 🐍 Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: 🔍 Check Linux Environment
+        shell: bash
+        run: |
+          echo "OS:"
+          cat /etc/os-release
+
+          echo
+          echo "Python:"
+          python3 --version
+          which python3
+
+          echo
+          echo "Node:"
+          node --version
+          which node
+
+          echo
+          echo "npm:"
+          npm --version
+          which npm
 
       - name: 🧪 Install Backend Dependencies & Run Pytest
         shell: bash
         run: |
           cd backend
 
+          rm -rf .venv
           python3 -m venv .venv
 
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/python -m pip install -r requirements.txt
-
           .venv/bin/python -m pytest tests/
-
-      - name: 🟢 Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
 
       - name: ⚡ Install Frontend Dependencies & Build Production Assets
         shell: bash
