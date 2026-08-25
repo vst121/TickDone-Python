@@ -1,0 +1,48 @@
+name: TickDone CI/CD Pipeline (Self-Hosted Laptop)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Run CI/CD on Self-Hosted Laptop Runner
+    runs-on: self-hosted
+
+    steps:
+      - name: 📥 Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 🧪 Install Backend Dependencies & Run Pytest
+        run: |
+          cd backend
+          python -m venv .venv
+          call .venv\Scripts\activate.bat
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pytest tests/
+        shell: cmd
+
+      - name: 🟢 Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: ⚡ Install Frontend Dependencies & Build Production Assets
+        run: |
+          cd frontend
+          npm install
+          npm run build
+        shell: cmd
+
+      - name: 🚀 Deployment Notification
+        run: |
+          echo "✅ CI/CD Pipeline successfully executed on your self-hosted laptop runner!"
+        shell: cmd
