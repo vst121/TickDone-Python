@@ -1,0 +1,1 @@
+"""TickDone FastAPI Backend Application"""

@@ -1,0 +1,18 @@
+{
+  "name": "tickdone-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.2",
+    "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "lucide": "^0.359.0"
+  }
+}
