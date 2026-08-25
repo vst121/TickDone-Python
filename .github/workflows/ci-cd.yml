@@ -1,14 +1,14 @@
-name: TickDone CI/CD Pipeline (Self-Hosted Laptop)
+name: TickDone CI/CD Pipeline (Self-Hosted Linux)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build-and-test:
-    name: Run CI/CD on Self-Hosted Laptop Runner
+    name: Run CI/CD on Self-Hosted Linux Runner
     runs-on: self-hosted
 
     steps:
@@ -18,31 +18,34 @@ jobs:
       - name: 🐍 Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: 🧪 Install Backend Dependencies & Run Pytest
+        shell: bash
         run: |
           cd backend
-          python -m venv .venv
-          call .venv\Scripts\activate.bat
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pytest tests/
-        shell: cmd
+
+          python3 -m venv .venv
+
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+
+          .venv/bin/python -m pytest tests/
 
       - name: 🟢 Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
       - name: ⚡ Install Frontend Dependencies & Build Production Assets
+        shell: bash
         run: |
           cd frontend
+
           npm install
           npm run build
-        shell: cmd
 
       - name: 🚀 Deployment Notification
+        shell: bash
         run: |
-          echo "✅ CI/CD Pipeline successfully executed on your self-hosted laptop runner!"
-        shell: cmd
+          echo "✅ CI/CD Pipeline successfully executed on your self-hosted Linux runner!"
